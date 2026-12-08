@@ -1,0 +1,32 @@
+Instance 1: Ansible Controller
+
+Configure:
+- Name: ansible-controller
+- AMI: Ubuntu Server 24.04 LTS
+- Instance type: t3.micro
+- Key pair: Create or select ansible-key
+- Network: Default VPC
+- Auto-assign public IP: Enable
+- Security group: Allow SSH (TCP 22) from your current public IP.
+Instance 2: Managed Web Server
+
+Configure:
+- Name: web-server
+- AMI: Amazon Linux 2023
+- Instance type: t3.micro
+- Key pair: Select the same ansible-key
+- Network: Same VPC and preferably same subnet
+- Security group:
+  - SSH (TCP 22): Allow from the controller's private IP or controller security group.
+  - HTTP (TCP 80): Allow from your public IP for browser testing.
+
+ Install Ansible
+sudo apt update
+sudo apt install ansible openssh-client python3 -y
+ansible --version
+python3 --version
+ls -l aajera.pem
+chmod 400 aajera.pem
+ssh -i ./aajera.pem ec2-user@172.31.39.138
+ansible webservers -m ping
+nano webserver.yml

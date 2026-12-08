@@ -1,0 +1,32 @@
+
+---
+- name: Configure Apache Web Server
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Install Apache
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+
+    - name: Start and enable Apache
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: yes
+
+    - name: Create custom web page
+      ansible.builtin.copy:
+        content: |
+          <html>
+          <head><title>Ansible Lab</title></head>
+          <body>
+            <h1>Apache Configured by Ansible!</h1>
+            <p>EC2 Configuration Management Lab</p>
+          </body>
+          </html>
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: '0644'
