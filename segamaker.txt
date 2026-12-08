@@ -1,0 +1,32 @@
+------------segamaker----------
+Student Tasks
+1. Open Amazon SageMaker in AWS Console.
+2. Navigate to SageMaker Studio.
+3. Launch a Jupyter notebook environment.
+4. Create a new Python notebook.
+5. Execute Python code.
+6. Load the Iris dataset.
+7. Display the dataset.
+8. Identify the features and labels.
+
+
+  import pandas as pd
+from sklearn.datasets import load_iris
+iris = load_iris()
+
+df = pd.DataFrame(
+    iris.data,
+    columns=iris.feature_names
+)
+
+df["species"] = iris.target
+
+print("Dataset loaded successfully!")
+
+df.head()
+
+print("Dataset shape:", df.shape)
+
+df.info()
+
+df.describe()
