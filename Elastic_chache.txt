@@ -1,0 +1,39 @@
+Step 1 – Create an ElastiCache cache
+1. Open AWS Console.
+2. Search for Amazon ElastiCache.
+3. Select Get started or create a cache.
+4. Choose Redis OSS-compatible or Valkey, depending on availability.
+5. Select a suitable development configuration.
+6. Enter the cache name:
+student-cache
+
+
+7. Select your VPC.
+8. Select private subnets.
+9. Configure security groups.
+10. Create the cache.
+
+Step 2 – Identify the cache endpoint
+1. Open the created cache.
+2. Navigate to its connectivity details.
+3. Identify the endpoint.
+4. Note the port.
+Example:
+Endpoint: student-cache.example.cache.amazonaws.com
+Port: 6379
+
+
+Step 3 – Configure security groups
+Create or configure two security groups.
+Security group	Inbound rule
+EC2-SG	SSH – TCP 22 from your IP
+Cache-SG	TCP 6379 from EC2-SG
+
+step 4 -
+sudo dnf install redis6 -y
+sudo amazon-linux-extras list | grep redis
+redis-cli --version
+redis6-cli --tls -h demo-9ecrgu.serverless.apse2.cache.amazonaws.com -p 6379
+test-ping expect pong
+SET student_name Aajera
+GET student_name 
