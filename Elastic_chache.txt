@@ -33,7 +33,9 @@ step 4 -
 sudo dnf install valkey -y
 
 valkey-cli --version
-redis6-cli --tls -h demo-9ecrgu.serverless.apse2.cache.amazonaws.com -p 6379
+valkey-cli
+ping
+sudo systemctl enable  valkey
 test-ping expect pong
 SET student_name Aajera
 GET student_name 
