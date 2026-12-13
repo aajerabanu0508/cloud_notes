@@ -30,9 +30,9 @@ EC2-SG	SSH – TCP 22 from your IP
 Cache-SG	TCP 6379 from EC2-SG
 
 step 4 -
-sudo dnf install redis6 -y
-sudo amazon-linux-extras list | grep redis
-redis-cli --version
+sudo dnf install valkey -y
+
+valkey-cli --version
 redis6-cli --tls -h demo-9ecrgu.serverless.apse2.cache.amazonaws.com -p 6379
 test-ping expect pong
 SET student_name Aajera
