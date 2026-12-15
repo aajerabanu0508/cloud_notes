@@ -1,0 +1,72 @@
+AWS Integrated Practical Task – EC2, Linux, EBS, S3, CloudWatch & SNS
+Scenario: Company Application Hosting and Monitoring
+
+A company wants to host its application on an AWS Linux server. The company requires additional storage, automated data backup, server monitoring, and email alerts whenever CPU utilization exceeds a specified threshold.
+Task 1: EC2 Instance Deployment
+Requirements:
+1. Launch an Amazon Linux EC2 instance.
+2. Configure an appropriate instance type.
+3. Create a key pair and configure a Security Group.
+4. Allow SSH (22) and HTTP (80).
+5. Connect to the instance using SSH.
+Expected Outcome:
+- EC2 instance should be running.
+- Student should successfully connect to the Linux server.
+- Application should be accessible through the public IP.
+Task 2: Linux Server Configuration
+Requirements:
+1. Install Apache web server.
+2. Start and enable the Apache service.
+3. Create a custom webpage displaying the company name.
+4. Create a directory named /company-data.
+5. Create a text file containing company application information.
+Expected Outcome:
+- Apache service should be active.
+- Custom webpage should open through the EC2 public IP.
+- Company data file should be available in Linux.
+Task 3: EBS Storage Configuration
+Requirements:
+1. Create an additional 5 GB EBS volume.
+2. Attach the volume to the EC2 instance in the same Availability Zone.
+3. Format the volume using the XFS filesystem.
+4. Mount the volume at /company-data.
+5. Create a file inside the mounted volume.
+Expected Outcome:
+- Additional EBS volume should be attached.
+- Linux should recognize the additional storage.
+- Student should successfully create and access files inside the mounted volume.
+- Storage should remain mounted after reboot.
+Task 4: S3 Backup Configuration
+Requirements:
+1. Create an S3 bucket with a unique name.
+2. Keep Block Public Access enabled.
+3. Configure an IAM role for EC2 with appropriate S3 permissions.
+4. Create a backup archive of the company data.
+5. Upload the backup archive from EC2 to S3.
+6. Verify the uploaded backup file.
+Expected Outcome:
+- S3 bucket should contain the company backup file.
+- Student should successfully upload and verify the backup using AWS CLI.
+- Backup should remain accessible from S3.
+Task 5: CloudWatch Monitoring
+Requirements:
+1. Monitor the EC2 instance using CloudWatch.
+2. Identify the CPUUtilization metric.
+3. Create a CloudWatch alarm.
+4. Configure the alarm threshold to greater than 70%.
+5. Set the evaluation period to 5 minutes.
+Expected Outcome:
+- EC2 CPU metrics should be visible in CloudWatch.
+- CloudWatch alarm should monitor CPU utilization.
+- Alarm should enter ALARM state when the configured threshold is breached.
+Task 6: SNS Email Notification
+Requirements:
+1. Create an SNS Standard topic named Company-Server-Alert.
+2. Create an email subscription.
+3. Confirm the email subscription.
+4. Connect the SNS topic to the CloudWatch alarm.
+5. Test the notification.
+Expected Outcome:
+- SNS subscription should be confirmed.
+- CloudWatch should trigger SNS when CPU utilization exceeds 70%.
+- Administrator should receive an email notification.
