@@ -1,0 +1,14 @@
+
+Create an S3 bucket. Open the S3 console . Create a bucket and keep Block all public access turned on.
+Upload content. Upload a simple index.html file or an image to the bucket.
+Create the distribution. Open the CloudFront console  and choose Create distribution.
+Enter a distribution name.
+Choose Single website or app, then choose Next.
+For Origin type, choose Amazon S3.
+For S3 origin, choose Browse S3 and select your bucket.
+For Settings, choose Use recommended origin settings. This sets up origin access control (OAC) for you.
+On the security protections page, choose whether to enable AWS WAF.
+Choose Create distribution. CloudFront updates the bucket policy for you.
+Wait for deployment. In the distribution's Details section, wait until Last modified changes from Deploying to a date and time.
+Test it. Copy the distribution domain name, which looks like d111111abcdef8.cloudfront.net. Open https://<domain-name>/index.html in a browser.
+Verify the restriction. Open the object's direct S3 URL. It should return Access Denied, which confirms the bucket is reachable only through CloudFront.
