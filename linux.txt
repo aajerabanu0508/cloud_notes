@@ -1,0 +1,35 @@
+pwd
+ls -la
+cd /var/log
+pwd
+mkdir linux-lab
+cd linux-lab
+touch app.log
+cp app.log backup.log
+mv backup.log app-backup.log
+ls -l
+chmod 644 file.txt
+sudo chgrp developers file.txt
+chmod 644 config.txt
+chmod 755 deploy.sh
+chmod 600 private.key
+
+ip addr
+ip route
+ping -c 4 8.8.8.8
+sudo ss -tuln
+curl -I https://example.com
+dig example.com
+ssh user@192.168.1.10
+scp file.txt user@server:/tmp/
+
+Package management
+On Ubuntu and Debian:
+Command	Purpose
+sudo apt update	Refresh package indexes
+sudo apt upgrade	Upgrade installed packages
+sudo apt install nginx	Install a package
+sudo apt remove nginx	Remove a package
+sudo apt purge nginx	Remove package and associated package-managed configuration
+apt search nginx	Search package repositories
+dpkg -l	List installed packages

@@ -1,0 +1,15 @@
+Linux task
+1.Linux kernel version-uname -r
+2.Distribution name- cat/exc/os-release
+3.Architecture uname -m
+4.Hostname- sudo hostnamectl set-hostname Aajera
+5.create user-sudo useradd -m aajer sudo passwd aajer
+6.create grp-sudo groupadd developer
+7.sudo usermod -aG sudo developer Aajera
+8. Give the owner read, write, and execute permissions
+chmod u+rwx deploy.sh
+9.chmod 750 deploy.sh
+10.Change the file owner
+sudo chown developer deploy.sh
+11.Change both owner and group
+sudo chown developer:devops deploy.sh

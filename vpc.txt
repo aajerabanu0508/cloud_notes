@@ -1,0 +1,42 @@
+Task: private app network with monitored traffic
+You'll build two VPCs and connect them:
+
+VPC-A (10.10.0.0/16) has a public subnet and a private subnet. The private app instance reaches the internet through a NAT gateway and reaches S3 through a gateway endpoint.
+VPC-B (10.20.0.0/16) has one subnet with a monitoring instance. It is peered to VPC-A and receives a mirrored copy of the app instance's traffic.
+
+######Part 1: VPC-A, subnets and internet gateway
+lab-a-public with 10.10.1.0/24
+lab-a-private with 10.10.2.0/24
+Create internet gateway. Name it lab-igw select lab-vpc-a.
+##########Part 2: Route tables
+lab-a-public-rt and select lab-vpc-a.
+Open lab-a-public-rt 0.0.0.0/0 and Target to lab-igw.
+subnet associations and select lab-a-public subnet public.
+lab-a-private-rt in lab-vpc-a. Associate it with lab-a-private
+########Part 3: NAT gateway
+ lab-nat, select lab-a-public as the subnet Elastic IP.
+lab-a-private-rt 0.0.0.0/0 and Target lab-nat. 
+#########Part 4: Gateway VPC endpoint for S3
+ lab-s3-endpoint---com.amazonaws.ap-southeast-2.s3 with type Gateway.
+Select lab-vpc-a. For Route tables, select lab-a-private-rt, then choose Create endpoint.
+Open lab-a-private-rt  destination is the S3 prefix list (pl-...) and its target is the endpoint. S3 traffic from the private subnet now stays on the AWS network and doesn't use the NAT gateway. A gateway endpoint has no hourly charge.
+###########Part 5: VPC-B and peering
+Create lab-vpc-b with IPv4 CIDR 10.20.0.0/16. Add a subnet lab-b-monitor with 10.20.1.0/24, in the same Availability Zone as VPC-A. The subnet uses the VPC's main route table.
+Choose Peering connections > Create peering connection. 
+In lab-a-private-rt, add destination 10.20.0.0/16 and target lab-peering.
+In the lab-vpc-b main route table, add destination 10.10.0.0/16 and target lab-peering.
+###########Part 6: Instances and security groups
+security group lab-monitor-sg in lab-vpc-b with these inbound rules:
+Custom UDP, port 4789, source 10.10.0.0/16. This is the port mirrored traffic arrives on.
+All ICMP - IPv4, source 10.10.0.0/16, for ping tests.
+Launch the monitoring instance. Use Amazon Linux 2023, subnet lab-b-monitor, security group lab-monitor-sg, and attach an IAM instance profile with AmazonSSMManagedInstanceCore. Name it lab-monitor. Launch the app instance. subnet lab-a-private, and the same instance profile. Name it lab-app. Leave Auto-assign public IP disabled and use a new security group with no inbound rules. You connect with Session Manager, so no SSH port is needed.
+@######Part 7: Traffic mirroring
+Open Traffic mirror targets > Create traffic mirror target. Name it lab-mirror-target, set Target type to Network interface, and select the network interface of lab-monitor.
+Open Traffic mirror filters > Create traffic mirror filter. Name it lab-mirror-filter. Add one Inbound rule and one Outbound rule, each with rule number 100, Action accept, Protocol All protocols, and source and destination CIDR 0.0.0.0/0. For a production filter, narrow this to the traffic you need.
+Open Traffic mirror sessions > Create traffic mirror session. Name it lab-mirror-session. Set Mirror source to the network interface of lab-app, Mirror target to lab-mirror-target, Session number to 1, and Filter to lab-mirror-filter. Leave VNI and Packet length at the defaults, then choose Create.
+######Part 8: Test it
+sudo tcpdump -i any -nn udp port 4789. Leave it running.
+Connect to lab-app with Session Manager and run:
+curl -I https://aws.amazon.com to test internet access through the NAT gateway.
+ping -c 4 <lab-monitor private IP> to test peering.
+On lab-monitor, you should see VXLAN packets arriving on UDP 4789, which are copies of the app instance's traffic.

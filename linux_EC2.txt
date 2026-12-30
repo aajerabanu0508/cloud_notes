@@ -1,0 +1,44 @@
+[ec2-user@ip-172-31-15-161 ~]$ whoami
+ec2-user
+[ec2-user@ip-172-31-15-161 ~]$ hostname
+ip-172-31-15-161.ap-south-1.compute.internal
+[ec2-user@ip-172-31-15-161 ~]$ hostnamectl hostname aajera
+Could not set static hostname: Access denied
+[ec2-user@ip-172-31-15-161 ~]$ sudo hostnamectl hostname aajera
+[ec2-user@ip-172-31-15-161 ~]$ hostname
+aajera
+[ec2-user@ip-172-31-15-161 ~]$ sudo useradd banu 
+[ec2-user@ip-172-31-15-161 ~]$ ls
+[ec2-user@ip-172-31-15-161 ~]$ ls -l
+total 0
+[ec2-user@ip-172-31-15-161 ~]$ mkdir cloud
+[ec2-user@ip-172-31-15-161 ~]$ ls
+cloud
+[ec2-user@ip-172-31-15-161 ~]$ cd cloud
+[ec2-user@ip-172-31-15-161 cloud]$ touch file1.txt
+[ec2-user@ip-172-31-15-161 cloud]$ nano file1.txt
+[ec2-user@ip-172-31-15-161 cloud]$ cat file1.txt
+hello im aajera 
+
+[ec2-user@ip-172-31-15-161 cloud]$ sudo passwd aajera
+passwd: Unknown user name 'aajera'.
+[ec2-user@ip-172-31-15-161 cloud]$ sudo passwd banu
+Changing password for user banu.
+New password: 
+BAD PASSWORD: The password is shorter than 8 characters
+Retype new password: 
+passwd: all authentication tokens updated successfully.
+[ec2-user@ip-172-31-15-161 cloud]$ ls
+file1.txt
+[ec2-user@ip-172-31-15-161 cloud]$ cd ..
+[ec2-user@ip-172-31-15-161 ~]$ ls
+cloud
+[ec2-user@ip-172-31-15-161 ~]$ cd cloud
+[ec2-user@ip-172-31-15-161 cloud]$ ls
+file1.txt
+[ec2-user@ip-172-31-15-161 cloud]$ sudo usermod -aG aajera banu
+usermod: group 'aajera' does not exist
+[ec2-user@ip-172-31-15-161 cloud]$ sudo usermod -aG wheel  banu
+[ec2-user@ip-172-31-15-161 cloud]$ su banu
+Password: 
+[banu@aajera cloud]$ 
