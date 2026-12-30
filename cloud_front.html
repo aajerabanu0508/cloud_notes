@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS CloudFront Demo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      max-width: 600px;
+      width: 100%;
+      padding: 32px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #f97316;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+    }
+    p {
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .asset-box {
+      background: #0f172a;
+      border: 1px dashed #475569;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    .asset-box img {
+      max-width: 100%;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+    .status {
+      font-size: 0.875rem;
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">Amazon CloudFront CDN</span>
+    <h1>Served Fast from the Edge</h1>
+    <p>
+      This static webpage is stored in an <strong>Amazon S3</strong> bucket and distributed globally with low latency using <strong>AWS CloudFront</strong>.
+    </p>
+
+    <div class="asset-box">
+      <div class="status">CloudFront Cached Media Test</div>
+      <!-- Replace the src URL below with your CloudFront distribution domain and file path -->
+      <img 
+        src="https://YOUR_DISTRIBUTION_ID.cloudfront.net/sample-image.jpg" 
+        alt="CloudFront Edge Asset (Update URL to view image)" 
+      />
+    </div>
+
+    <div class="status" id="host-info"></div>
+  </div>
+
+  <script>
+    document.getElementById("host-info").textContent =
+      "Loaded from host: " + window.location.hostname;
+  </script>
+</body>
+</html>
